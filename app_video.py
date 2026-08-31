@@ -45,7 +45,7 @@ if st.button("Generate Konsep & Prompt Video", use_container_width=True):
                 img = Image.open(gambar_produk).convert('RGB')
                 
                 # Menggunakan model Gemini 1.5 Flash yang cepat dan pintar baca gambar
-                model = genai.GenerativeModel('gemini-1.5-flash')
+                model = genai.GenerativeModel('gemini-1.5-flash-latest')
 
                 
                 # Instruksi khusus (Prompt) untuk Gemini
