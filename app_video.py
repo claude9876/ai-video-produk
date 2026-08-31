@@ -39,7 +39,7 @@ if st.button("Generate Konsep & Prompt Video", use_container_width=True):
                 img = Image.open(gambar_produk).convert('RGB')
                 
                 # Menggunakan model 2.5 Flash yang sudah terbukti diizinkan untuk akun Anda
-                model = genai.GenerativeModel('models/gemini-2.5-flash')
+                model = genai.GenerativeModel('models/gemini-3.6-flash')
                 
                 # Pastikan tanda kutip tiga di bawah ini utuh saat di-copy
                 prompt = f"""
