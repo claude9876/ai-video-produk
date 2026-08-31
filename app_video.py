@@ -43,7 +43,8 @@ if st.button("Generate Konsep & Prompt Video", use_container_width=True):
                 img = Image.open(gambar_produk).convert('RGB')
                 
                 # Kita panggil versi angka pasti yang paling stabil dan universal
-                model = genai.GenerativeModel('gemini-1.5-flash-001')
+                model = genai.GenerativeModel('models/gemini-2.5-flash')
+')
                 
                 prompt = f"""
                 Kamu adalah Video Director dan Copywriter E-Commerce Profesional.
