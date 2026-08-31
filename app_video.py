@@ -36,19 +36,15 @@ if st.button("Generate Konsep & Prompt Video", use_container_width=True):
     if not nama_produk or not gambar_produk:
         st.warning("Mohon isi nama produk dan unggah gambar terlebih dahulu!")
     else:
-                # Tampilkan gambar langsung dari file upload (lebih aman untuk Streamlit)
         st.image(gambar_produk, caption="Gambar Produk Asli", use_container_width=True)
         
         with st.spinner("AI sedang merancang video untuk Anda... ⏳"):
             try:
-                # Siapkan gambar khusus untuk AI (dikonversi ke RGB agar aman dari error PNG/Transparan)
                 img = Image.open(gambar_produk).convert('RGB')
                 
-                # Menggunakan model Gemini 1.5 Flash yang cepat dan pintar baca gambar
-                model = genai.GenerativeModel('gemini-1.5-flash-latest')
-
+                # Kita panggil versi angka pasti yang paling stabil dan universal
+                model = genai.GenerativeModel('gemini-1.5-flash-001')
                 
-                # Instruksi khusus (Prompt) untuk Gemini
                 prompt = f"""
                 Kamu adalah Video Director dan Copywriter E-Commerce Profesional.
                 Saya punya produk bernama: "{nama_produk}".
@@ -60,17 +56,28 @@ if st.button("Generate Konsep & Prompt Video", use_container_width=True):
                 1. 🪝 **Hook (3 Detik Pertama)**: Kalimat pembuka untuk teks di video yang membuat orang berhenti scroll.
                 2. 🎬 **Arahan Visual (Storyboard)**: Penjelasan urutan adegan yang menarik dari detik ke-1 sampai detik ke-15.
                 3. ✍️ **Copywriting & Voiceover**: Teks yang akan muncul di layar dan diucapkan (sesuaikan dengan gaya bahasa {platform}).
-                4. 🤖 **AI Video Generation Prompts (English)**: Berikan 2 prompt spesifik dalam bahasa Inggris yang detail (lighting, camera movement, subject). Prompt ini akan saya copy-paste ke AI Video Generator (seperti Kling/Runway/Luma) untuk mengubah foto diam ini menjadi video sinematik.
-                
-                Berikan format yang rapi menggunakan Markdown.
+                4. 🤖 **AI Video Generation Prompts (English)**: Berikan 2 prompt spesifik dalam bahasa Inggris yang detail (lighting, camera movement, subject).
                 """
                 
-                # Kirim ke Gemini
                 response = model.generate_content([prompt, img])
                 
-                # Tampilkan hasil
                 st.success("Konsep Video Berhasil Dibuat! 🎉")
                 st.markdown(response.text)
                 
             except Exception as e:
-                st.error(f"Terjadi kesalahan saat menghubungi AI: {e}")
+                st.error(f"Terjadi kesalahan API: {e}")
+                
+                # -------------------------------------------------------------
+                # FITUR PELACAK OTOMATIS: Jika gagal, lacak model yang tersedia
+                # -------------------------------------------------------------
+                st.warning("Mendiagnosis masalah... Mencari model yang tersedia untuk API Key Anda 🔍")
+                try:
+                    daftar_model = [m.name for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
+                    st.info(f"✅ **Model yang DIIZINKAN untuk Anda:** \n\n {', '.join(daftar_model)}")
+                    st.markdown("""
+                    **Cara memperbaiki:** 
+                    1. Copy salah satu nama model di atas (misal: `models/gemini-pro-vision` atau `models/gemini-1.5-pro`).
+                    2. Buka GitHub Anda, lalu ganti teks `'gemini-1.5-flash-001'` di kode dengan nama yang Anda copy tersebut.
+                    """)
+                except Exception as ex:
+                    st.error(f"Gagal memuat daftar model: {ex}")
