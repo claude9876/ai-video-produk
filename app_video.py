@@ -36,14 +36,17 @@ if st.button("Generate Konsep & Prompt Video", use_container_width=True):
     if not nama_produk or not gambar_produk:
         st.warning("Mohon isi nama produk dan unggah gambar terlebih dahulu!")
     else:
-        # Tampilkan gambar yang diunggah
-        img = Image.open(gambar_produk)
-        st.image(img, caption="Gambar Produk Asli", use_column_width=True)
+                # Tampilkan gambar langsung dari file upload (lebih aman untuk Streamlit)
+        st.image(gambar_produk, caption="Gambar Produk Asli", use_container_width=True)
         
         with st.spinner("AI sedang merancang video untuk Anda... ⏳"):
             try:
+                # Siapkan gambar khusus untuk AI (dikonversi ke RGB agar aman dari error PNG/Transparan)
+                img = Image.open(gambar_produk).convert('RGB')
+                
                 # Menggunakan model Gemini 1.5 Flash yang cepat dan pintar baca gambar
                 model = genai.GenerativeModel('gemini-1.5-flash')
+
                 
                 # Instruksi khusus (Prompt) untuk Gemini
                 prompt = f"""
